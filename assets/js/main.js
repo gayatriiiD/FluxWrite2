@@ -1,6 +1,6 @@
 /* Flux Learns to Write (UniFlux) — page script.
    Animations (each explains one idea, and only runs while visible):
-   1. the title underline is drawn once;
+   1. the title is written block by block, once;
    2. the overview answer is written block by block;
    3. Stage I: three ways of writing the same answer, side by side;
    4. Stage II: the write → prompt → redraw → check loop.
@@ -18,9 +18,32 @@
   }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
 
-  /* 1 · title underline */
-  var write = document.querySelector('.hero .write');
-  setTimeout(function () { write.classList.add('drawn'); }, reduce ? 0 : 450);
+  /* 1 · title: each line is a block; its letters appear as coloured squares, then pop into place */
+  (function () {
+    var lines = all('.title .tl');
+    var blocks = lines.map(function (line) {
+      var text = line.textContent; line.textContent = '';
+      return text.split('').map(function (c) {
+        if (c === ' ') { line.appendChild(document.createTextNode(' ')); return null; }
+        var s = el('span', 'ch' + (reduce ? '' : ' h'), c); line.appendChild(s); return s;
+      }).filter(Boolean);
+    });
+    if (reduce) return;
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    (async function () {
+      await wait(250);
+      for (var i = 0; i < blocks.length; i++) {
+        var chars = blocks[i];
+        chars.forEach(function (c) { c.className = 'ch m'; });
+        await wait(200);
+        var rest = shuffle(chars.slice());
+        for (var k = 0; k < 3; k++) {
+          rest.splice(0, Math.ceil(rest.length / (3 - k))).forEach(function (c) { c.className = 'ch n'; });
+          await wait(130);
+        }
+      }
+    })();
+  })();
 
   /* 2 · overview: the answer is written block by block */
   (function () {

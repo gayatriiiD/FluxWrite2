@@ -20,21 +20,22 @@ All paths are relative, so the page also works from a sub-folder.
 
 ## Look
 
-The page is styled like a researcher's notebook:
+The page has a bold, playful style:
 
-* cream paper with a ruled title page;
-* handwritten margin notes for the section names;
-* figures taped in like photos, and index cards for the three problems;
-* a recurring mark taken from the UniFlux logo: blue pixels turning into an orange pen stroke.
+* warm cream background;
+* big cobalt and orange shapes;
+* chunky Bricolage Grotesque headings with Plus Jakarta Sans for body text;
+* sticker-style section labels and rounded, slightly tilted cards;
+* small coloured squares that echo the pixels in the UniFlux logo.
 
-Colors and fonts are set as variables at the top of `assets/css/style.css`.
+Colours and fonts are set as variables at the top of `assets/css/style.css`.
 
 ## What is on the page
 
-The page is laid out in five labelled sections. On wide screens, each section's label stays in the left margin while you scroll through it.
+The page is laid out in five labelled sections. Each section opens with a sticker label and a large heading.
 
 1. **Title page.** Title, authors, logos and links. The abstract is behind a "Read the abstract" toggle.
-2. **Overview.** One model, both directions. UniFlux answers a question about an image, and generates an image from a prompt.
+2. **Overview.** One model, both directions. UniFlux answers a question about an image (typed out block by block), and generates an image from a prompt.
 3. **The problem.** Three short reasons why image generators don't already "write".
 4. **The approach.**
    - Stage I: three ways of writing the same answer, side by side.
@@ -42,13 +43,13 @@ The page is laid out in five labelled sections. On wide screens, each section's 
 5. **Results.**
    - An attention before/after slider (Fig. 2).
    - Four short question-and-answer examples.
-   - A prompt-following comparison (Fig. 7).
+   - A prompt-following comparison with other models (Fig. 7).
    - A small gallery.
 6. **Citation.**
 
 Animations are kept to a few, and each one explains something:
 
-- The title underline is drawn once.
+- The title is revealed once: each line appears as coloured squares that turn into letters.
 - The overview answer is written block by block.
 - The Stage I comparison and the Stage II loop play only while they are on screen.
 - The slider moves once to show that it can be dragged.
@@ -60,7 +61,7 @@ All motion is turned off for visitors who set "reduce motion" on their device. C
 ```
 index.html
 assets/css/style.css      layout and colors (variables at the top)
-assets/css/fonts.css      Fraunces, Source Serif 4, Instrument Sans, Caveat (SIL OFL), inlined
+assets/css/fonts.css      Bricolage Grotesque, Plus Jakarta Sans (SIL OFL), inlined
 assets/js/main.js         teaser typing, attention slider, image viewer, BibTeX copy
 assets/img/               logos/, ex/ (examples), gen/ (generations), fig-overview.webp, og-image.png
 assets/paper/             paper PDF

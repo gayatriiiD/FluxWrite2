@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flux Learns to Write · UniFlux</title>
-<meta name="description" content="UniFlux turns a pretrained text-to-image model into one model that both understands images and generates them.">
-<meta name="theme-color" content="#fcfaf5">
+<meta name="description" content="UniFlux turns a pretrained image generator into one model that reads, reasons and writes about images, and still draws.">
+<meta name="theme-color" content="#fff3e3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Flux Learns to Write">
-<meta property="og:description" content="UniFlux turns a pretrained text-to-image model into one model that both understands images and generates them.">
+<meta property="og:description" content="UniFlux turns a pretrained image generator into one model that reads, reasons and writes about images, and still draws.">
 <meta property="og:url" content="https://plan-lab.github.io/Fluxwrite/">
 <meta property="og:image" content="https://plan-lab.github.io/Fluxwrite/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,95 +18,112 @@
 </head>
 <body>
 
-<!-- ======================= title page ======================= -->
+<!-- ======================= hero ======================= -->
 <header class="hero">
-  <div class="hero-in">
-    <div class="logos">
-      <img class="lg-bd" src="assets/img/logos/bytedance.png" alt="ByteDance" width="698" height="120">
-      <span class="logos-r">
-        <img class="lg-ill" src="assets/img/logos/illinois.png" alt="University of Illinois Urbana-Champaign" width="83" height="120">
-        <img class="lg-plan" src="assets/img/logos/planlab.png" alt="PLAN Lab" width="559" height="120">
-      </span>
+  <div class="logos">
+    <img class="lg-bd" src="assets/img/logos/bytedance.png" alt="ByteDance" width="698" height="120">
+    <span class="logos-r">
+      <img src="assets/img/logos/illinois.png" alt="University of Illinois Urbana-Champaign" width="83" height="120">
+      <img src="assets/img/logos/planlab.png" alt="PLAN Lab" width="559" height="120">
+    </span>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1 class="title" aria-label="Flux learns to write.">
+        <span class="tl" aria-hidden="true">Flux</span>
+        <span class="tl" aria-hidden="true">learns to</span>
+        <span class="tl hot" aria-hidden="true">write.</span>
+      </h1>
+      <span class="sticker st-yellow st-title">image ⇄ text</span>
+      <p class="sub">UniFlux turns a pretrained image generator into one model that <b>reads, reasons and writes</b> about images, and still draws.</p>
+      <p class="authors">
+        <span>Onkar Susladkar<sup>1,4</sup></span>
+        <span>Tushar Prakash<sup>1</sup></span>
+        <span>Kiet A. Nguyen<sup>1</sup></span>
+        <span>Adheesh Sunil Juvekar<sup>1</sup></span>
+        <span>Tianjiao Yu<sup>1</sup></span>
+        <span>Yifan Shen<sup>1</sup></span>
+        <span>Sparsh Mittal<sup>2</sup></span>
+        <span>Inderjit S. Dhillon<sup>3</sup></span>
+        <span>Xiaochen Zhao<sup>4</sup></span>
+        <span>Ismini Lourentzou<sup>1</sup></span>
+      </p>
+      <p class="affil"><span><sup>1</sup>University of Illinois Urbana-Champaign</span><span><sup>2</sup>IIT Roorkee</span><span><sup>3</sup>Google</span><span><sup>4</sup>ByteDance Inc.</span></p>
+      <nav class="btns" aria-label="Paper links">
+        <a class="btn dark" href="assets/paper/Flux_Learns_to_Write.pdf" target="_blank" rel="noopener">Paper</a>
+        <span class="btn soon" title="Coming soon">arXiv <small>soon</small></span>
+        <span class="btn soon" title="Coming soon">Code <small>soon</small></span>
+        <a class="btn" href="#citation">BibTeX</a>
+      </nav>
     </div>
 
-    <h1 class="title"><svg class="pix" viewBox="0 0 260 80" aria-hidden="true"><rect x="1.9" y="13.5" width="5.5" height="5.5" rx="1.5" fill="#5b86d6" opacity="0.15"/><rect x="9.7" y="29.3" width="3.9" height="3.9" rx="1.5" fill="#1f4aa8" opacity="0.17"/><rect x="8.9" y="33.9" width="4.2" height="4.2" rx="1.5" fill="#5b86d6" opacity="0.18"/><rect x="18.8" y="59.0" width="4.6" height="4.6" rx="1.5" fill="#1f4aa8" opacity="0.20"/><rect x="26.5" y="65.3" width="6.2" height="6.2" rx="1.5" fill="#1f4aa8" opacity="0.22"/><rect x="35.9" y="9.8" width="7.3" height="7.3" rx="1.5" fill="#1f4aa8" opacity="0.23"/><rect x="31.2" y="15.6" width="5.9" height="5.9" rx="1.5" fill="#1f4aa8" opacity="0.25"/><rect x="36.9" y="42.4" width="7.1" height="7.1" rx="1.5" fill="#1f4aa8" opacity="0.27"/><rect x="46.5" y="14.2" width="5.6" height="5.6" rx="1.5" fill="#1f4aa8" opacity="0.28"/><rect x="53.4" y="34.3" width="6.6" height="6.6" rx="1.5" fill="#1f4aa8" opacity="0.30"/><rect x="55.9" y="27.0" width="8.3" height="8.3" rx="1.5" fill="#1f4aa8" opacity="0.32"/><rect x="58.6" y="41.9" width="7.8" height="7.8" rx="1.5" fill="#1f4aa8" opacity="0.33"/><rect x="69.7" y="26.9" width="9.4" height="9.4" rx="1.5" fill="#5b86d6" opacity="0.35"/><rect x="71.2" y="51.2" width="7.1" height="7.1" rx="1.5" fill="#1f4aa8" opacity="0.37"/><rect x="71.9" y="45.8" width="9.2" height="9.2" rx="1.5" fill="#1f4aa8" opacity="0.38"/><rect x="87.2" y="29.6" width="9.3" height="9.3" rx="1.5" fill="#1f4aa8" opacity="0.40"/><rect x="88.9" y="36.0" width="9.9" height="9.9" rx="1.5" fill="#1f4aa8" opacity="0.42"/><rect x="92.8" y="46.0" width="7.8" height="7.8" rx="1.5" fill="#1f4aa8" opacity="0.43"/><rect x="100.2" y="58.1" width="10.4" height="10.4" rx="1.5" fill="#1f4aa8" opacity="0.45"/><rect x="102.3" y="45.9" width="8.2" height="8.2" rx="1.5" fill="#1f4aa8" opacity="0.47"/><rect x="104.9" y="24.8" width="8.6" height="8.6" rx="1.5" fill="#1f4aa8" opacity="0.48"/><rect x="109.7" y="29.7" width="9.8" height="9.8" rx="1.5" fill="#1f4aa8" opacity="0.50"/><rect x="114.3" y="36.9" width="10.5" height="10.5" rx="1.5" fill="#1f4aa8" opacity="0.52"/><rect x="128.5" y="51.2" width="10.0" height="10.0" rx="1.5" fill="#1f4aa8" opacity="0.53"/><rect x="128.2" y="50.3" width="12.2" height="12.2" rx="1.5" fill="#5b86d6" opacity="0.55"/><rect x="131.2" y="31.2" width="10.3" height="10.3" rx="1.5" fill="#1f4aa8" opacity="0.57"/><rect x="141.4" y="32.9" width="9.9" height="9.9" rx="1.5" fill="#1f4aa8" opacity="0.58"/><rect x="144.0" y="40.1" width="13.0" height="13.0" rx="1.5" fill="#1f4aa8" opacity="0.60"/><rect x="151.0" y="41.8" width="12.4" height="12.4" rx="1.5" fill="#5b86d6" opacity="0.62"/><rect x="160.9" y="45.3" width="13.2" height="13.2" rx="1.5" fill="#1f4aa8" opacity="0.63"/><rect x="160.0" y="37.5" width="11.1" height="11.1" rx="1.5" fill="#1f4aa8" opacity="0.65"/><rect x="161.3" y="30.5" width="11.7" height="11.7" rx="1.5" fill="#5b86d6" opacity="0.67"/><rect x="169.9" y="31.2" width="11.3" height="11.3" rx="1.5" fill="#5b86d6" opacity="0.68"/><rect x="172.3" y="37.6" width="11.6" height="11.6" rx="1.5" fill="#1f4aa8" opacity="0.70"/><rect x="183.7" y="33.9" width="12.6" height="12.6" rx="1.5" fill="#1f4aa8" opacity="0.72"/><rect x="185.9" y="33.2" width="14.6" height="14.6" rx="1.5" fill="#1f4aa8" opacity="0.73"/><rect x="192.4" y="39.9" width="12.6" height="12.6" rx="1.5" fill="#5b86d6" opacity="0.75"/><rect x="196.2" y="36.2" width="15.0" height="15.0" rx="1.5" fill="#5b86d6" opacity="0.77"/><rect x="197.6" y="44.3" width="14.4" height="14.4" rx="1.5" fill="#5b86d6" opacity="0.78"/><rect x="209.1" y="35.3" width="14.6" height="14.6" rx="1.5" fill="#1f4aa8" opacity="0.80"/><rect x="218.1" y="41.6" width="14.1" height="14.1" rx="1.5" fill="#1f4aa8" opacity="0.82"/><rect x="215.0" y="41.4" width="15.1" height="15.1" rx="1.5" fill="#1f4aa8" opacity="0.83"/><rect x="222.2" y="38.1" width="16.2" height="16.2" rx="1.5" fill="#1f4aa8" opacity="0.85"/><rect x="233.7" y="40.3" width="16.5" height="16.5" rx="1.5" fill="#1f4aa8" opacity="0.87"/><rect x="231.5" y="40.2" width="15.3" height="15.3" rx="1.5" fill="#5b86d6" opacity="0.88"/><rect x="234.3" y="40.4" width="15.3" height="15.3" rx="1.5" fill="#1f4aa8" opacity="0.90"/></svg>Flux Learns to <span class="write">Write<svg class="ul" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15 C 46 5, 96 6, 132 11 S 190 21, 216 8"/></svg><img class="nib" src="assets/img/logos/quill.png" alt="" width="320" height="336"></span></h1>
-    <p class="sub">UniFlux turns a pretrained text-to-image model into one model that both <b>understands</b> images and <b>generates</b> them.</p>
-
-    <p class="authors">
-      <span>Onkar Susladkar<sup>1,4</sup></span>
-      <span>Tushar Prakash<sup>1</sup></span>
-      <span>Kiet A. Nguyen<sup>1</sup></span>
-      <span>Adheesh Sunil Juvekar<sup>1</sup></span>
-      <span>Tianjiao Yu<sup>1</sup></span>
-      <span>Yifan Shen<sup>1</sup></span>
-      <span>Sparsh Mittal<sup>2</sup></span>
-      <span>Inderjit S. Dhillon<sup>3</sup></span>
-      <span>Xiaochen Zhao<sup>4</sup></span>
-      <span>Ismini Lourentzou<sup>1</sup></span>
-    </p>
-    <p class="affil"><span><sup>1</sup>University of Illinois Urbana-Champaign</span><span><sup>2</sup>Indian Institute of Technology, Roorkee</span><span><sup>3</sup>Google</span><span><sup>4</sup>ByteDance Inc.</span></p>
-
-    <nav class="links" aria-label="Paper links">
-      <a href="assets/paper/Flux_Learns_to_Write.pdf" target="_blank" rel="noopener">Paper</a>
-      <span class="soon" title="Coming soon">arXiv <small>soon</small></span>
-      <span class="soon" title="Coming soon">Code <small>soon</small></span>
-      <a href="#citation">BibTeX</a>
-    </nav>
-
-    <details class="abstract">
-      <summary>Read the abstract</summary>
-      <p>Multimodal Diffusion Transformers (MM-DiTs) jointly attend to image and text tokens, introducing image-to-text feedback and implicit visually grounded semantics, making them promising for unified understanding and generation. However, existing approaches largely expose this capability only through pixel-level grounding and editing, while their reliance on full-sequence text denoising limits coherent long-range reasoning over jointly grounded visual and textual information. Moreover, weak cross-modal coupling limits visual feedback to textual reasoning, leading to semantic misalignment.</p>
-      <p>We propose <b>UniFlux</b>, which adapts a pretrained MM-DiT for multimodal understanding using block-wise discrete flow matching, for long and coherent multimodal reasoning while preserving its generation prior. We further introduce <b>X-GRPO</b>, a cross-modal reinforcement-learning objective that couples separately normalized text- and image-side advantages through positive-gated multiplicative credit, assigning positive rollout credit only when both reasoning quality and image-regeneration fidelity exceed their respective group baselines. Across eleven understanding and generation benchmarks, UniFlux achieves strong performance, with leading results on multiple benchmarks among the evaluated unified models.</p>
-    </details>
+    <div class="hero-art" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="dot-or"></div>
+      <figure class="pc pc-1"><img src="assets/img/ex/teaser-cup.webp" alt="" width="800" height="450"><figcaption>“…the exact text <b>ICLR</b>…” <span>spelled right</span></figcaption></figure>
+      <figure class="pc pc-2"><img src="assets/img/gen/g05.webp" alt="" width="472" height="471"><figcaption>“…a sign that reads <b>WELCOME TO SUNBEAN CAFE</b>”</figcaption></figure>
+      <span class="sticker st-white st-art">drawn by UniFlux</span>
+      <i class="px" style="--x:2%;--y:6%;--s:18px;--c:#2340f0"></i>
+      <i class="px" style="--x:9%;--y:1%;--s:11px;--c:#ff6a1a"></i>
+      <i class="px" style="--x:93%;--y:93%;--s:22px;--c:#ffd84a"></i>
+      <i class="px" style="--x:0%;--y:80%;--s:14px;--c:#ffd84a"></i>
+    </div>
   </div>
+
+  <details class="abstract">
+    <summary>Read the abstract</summary>
+    <p>Multimodal Diffusion Transformers (MM-DiTs) jointly attend to image and text tokens, introducing image-to-text feedback and implicit visually grounded semantics, making them promising for unified understanding and generation. However, existing approaches largely expose this capability only through pixel-level grounding and editing, while their reliance on full-sequence text denoising limits coherent long-range reasoning over jointly grounded visual and textual information. Moreover, weak cross-modal coupling limits visual feedback to textual reasoning, leading to semantic misalignment.</p>
+    <p>We propose <b>UniFlux</b>, which adapts a pretrained MM-DiT for multimodal understanding using block-wise discrete flow matching, for long and coherent multimodal reasoning while preserving its generation prior. We further introduce <b>X-GRPO</b>, a cross-modal reinforcement-learning objective that couples separately normalized text- and image-side advantages through positive-gated multiplicative credit, assigning positive rollout credit only when both reasoning quality and image-regeneration fidelity exceed their respective group baselines. Across eleven understanding and generation benchmarks, UniFlux achieves strong performance, with leading results on multiple benchmarks among the evaluated unified models.</p>
+  </details>
 </header>
 
 <main>
 <!-- ======================= overview ======================= -->
 <section class="sec" id="overview" aria-labelledby="h-overview">
-  <div class="sec-label"><i class="mini" aria-hidden="true"></i><span>overview</span></div>
-  <div class="sec-body">
-    <h2 id="h-overview">One model, both directions</h2>
-    <p class="lead">A text-to-image model turns words into pictures. UniFlux keeps that skill and adds the reverse: it looks at an image and writes about it.</p>
+  <span class="sticker st-blue">overview</span>
+  <h2 id="h-overview">One model, <em>both</em> directions</h2>
+  <p class="lead">A text-to-image model turns words into pictures. UniFlux keeps that skill and adds the reverse: it looks at an image and writes about it.</p>
 
-    <figure class="spread">
-      <div class="page pl">
-        <p class="page-h">image <i>→</i> text</p>
-        <div class="taped t1"><img src="assets/img/ex/car.webp" alt="A dark classic sports car on an airport tarmac, seen from the rear-left" width="800" height="450" data-full></div>
-        <p class="page-q"><b>Q.</b> What details in the image help identify the type of car and its overall appearance?</p>
-        <p class="hand"><span class="writer" id="writer">The image shows a classic Trans Am sports car parked on an airport runway or tarmac. It is viewed from the rear-left side, showing its glossy dark finish, long body, sloped rear window, and large “TRANS AM” text on the back. The open runway, trees, and distant buildings suggest an airport setting.</span></p>
+  <div class="duo">
+    <article class="card dir">
+      <p class="dir-h"><span>image</span><i>→</i><span>text</span></p>
+      <div class="mat"><img src="assets/img/ex/car.webp" alt="A dark classic sports car on an airport tarmac, seen from the rear-left" width="800" height="450" data-full></div>
+      <p class="ask-q"><b>Q</b>What details in the image help identify the type of car and its overall appearance?</p>
+      <div class="bubble">
+        <b class="who">UniFlux</b>
+        <p class="writer" id="writer">The image shows a classic Trans Am sports car parked on an airport runway or tarmac. It is viewed from the rear-left side, showing its glossy dark finish, long body, sloped rear window, and large “TRANS AM” text on the back. The open runway, trees, and distant buildings suggest an airport setting.</p>
         <button class="replay" id="replay" type="button" hidden>↻ write it again</button>
       </div>
-      <div class="page pr">
-        <p class="page-h">text <i>→</i> image</p>
-        <p class="hand prompt">“A clean product advertisement showing a white coffee cup on a desk. The cup has the exact text <u>ICLR</u> printed clearly in bold black letters. No other text appears in the image.”</p>
-        <div class="taped t2"><img src="assets/img/ex/teaser-cup.webp" alt="A white coffee cup on a desk with the text ICLR printed on it" width="800" height="450" data-full></div>
-        <p class="note-hand">spelled exactly right <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M3 12 C 12 20, 18 22, 22 14 S 30 2, 37 4"/></svg></p>
-      </div>
-      <figcaption>Both pages are real UniFlux outputs from the paper: one model reads an image and writes, then reads a prompt and draws.</figcaption>
-    </figure>
+    </article>
+    <article class="card dir">
+      <p class="dir-h"><span>text</span><i>→</i><span>image</span></p>
+      <p class="ask-q"><b>P</b>A woman wearing a blue jacket and red shoes standing next to a man wearing a red jacket and blue shoes, on a city sidewalk during the day.</p>
+      <div class="mat sq"><img src="assets/img/gen/c7-1-uniflux.webp" alt="UniFlux output: a woman in a blue jacket and red shoes next to a man in a red jacket and blue shoes" width="640" height="640" data-full></div>
+      <p class="ok-note"><span class="chk">✓</span> colours bound to the right person</p>
+    </article>
   </div>
 </section>
 
 <!-- ======================= problem ======================= -->
-<section class="sec band" id="problem" aria-labelledby="h-problem">
-  <div class="sec-label"><i class="mini" aria-hidden="true"></i><span>the problem</span></div>
-  <div class="sec-body">
+<section class="sec sec-blue" id="problem" aria-labelledby="h-problem">
+  <div class="sec-in">
+    <span class="sticker st-yellow">the problem</span>
     <h2 id="h-problem">Image generators already look at images. They just never put it into words.</h2>
-    <p class="lead">Inside a model like FLUX, text and image tokens attend to each other at every step, so it already holds an implicit understanding of images. Three things keep that understanding locked in:</p>
-    <ol class="gaps cards">
-      <li>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32v20H22l-8 7v-7H8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 22h18" stroke="#cf5417" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 5"/></svg>
+    <p class="lead">Inside a model like FLUX, text and image tokens attend to each other at every step, so it already holds an implicit understanding of images. Three things keep it locked in:</p>
+    <ol class="gaps">
+      <li class="card">
+        <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h32v21H22l-8 7v-7H8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 21.5h16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg></span>
         <h3>It never speaks</h3>
         <p>The text side only steers the picture. It is never decoded into words.</p>
       </li>
-      <li>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="18" width="8" height="12" rx="2"/><rect x="16" y="18" width="8" height="12" rx="2"/><rect x="26" y="18" width="8" height="12" rx="2"/><rect x="36" y="18" width="8" height="12" rx="2"/></g><rect x="16" y="18" width="8" height="12" rx="2" fill="#cf5417"/><rect x="36" y="18" width="8" height="12" rx="2" fill="#cf5417"/></svg>
+      <li class="card">
+        <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8"><rect x="5" y="17" width="8" height="14" rx="2"/><rect x="15" y="17" width="8" height="14" rx="2"/><rect x="25" y="17" width="8" height="14" rx="2"/><rect x="35" y="17" width="8" height="14" rx="2"/></g><rect x="15" y="17" width="8" height="14" rx="2" fill="currentColor"/><rect x="35" y="17" width="8" height="14" rx="2" fill="currentColor"/></svg></span>
         <h3>All-at-once text is brittle</h3>
         <p>Diffusion-based unified models fill in the whole answer at once: fixed length, no reading order, weak at long reasoning.</p>
       </li>
-      <li>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h14M6 20h10M6 26h13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="28" y="12" width="15" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M31 25l3.5-4 3 3 2-2 2.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 38c4-4 8-4 10-1m2 2c2 2 6 2 10-2" fill="none" stroke="#cf5417" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <li class="card">
+        <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h14M6 21h10M6 28h13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="27" y="11" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M30 26l4-4.5 3 3 2-2 3 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 38c4-4 8-4 10-1m3 1c2 2 6 2 10-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
         <h3>Words and pictures drift apart</h3>
         <p>Training rarely checks that what the model says matches what it sees.</p>
       </li>
@@ -116,80 +133,76 @@
 
 <!-- ======================= approach ======================= -->
 <section class="sec" id="approach" aria-labelledby="h-approach">
-  <div class="sec-label"><i class="mini" aria-hidden="true"></i><span>the approach</span></div>
-  <div class="sec-body">
-    <h2 id="h-approach">Teach it to write in blocks, then check its words by drawing them</h2>
-    <p class="lead">UniFlux starts from a pretrained FLUX.2 model and trains it in two stages, keeping its ability to generate images.</p>
+  <span class="sticker st-orange">the approach</span>
+  <h2 id="h-approach">Teach it to write in blocks, then check its words by <em>drawing</em> them</h2>
+  <p class="lead">UniFlux starts from a pretrained FLUX.2 model and trains it in two stages, keeping its ability to generate images.</p>
 
-    <div class="stage">
-      <p class="stage-tag">Stage I</p>
-      <h3>Write in blocks</h3>
-      <p class="stage-p">UniFlux adds a small vocabulary head to the model's text stream so it can output words. Answers are written <b>block by block</b>: the words inside a block are filled in together, and blocks go left to right. This keeps the speed of filling in parallel and the reading order of writing word by word.</p>
-      <div class="lanes" id="lanes">
-        <div class="lanes-q"><img src="assets/img/ex/semicircle.webp" alt="Plot of a semicircle of radius 3" width="278" height="205"><p><b>Question</b>What is the area of the semicircle, to 2 decimal places?</p></div>
-        <div class="lane" data-mode="ar">
-          <p class="lane-h"><b>Word by word</b><span>autoregressive</span></p>
-          <div class="lane-t"></div>
-          <p class="lane-tags"><i class="y">in order</i><i class="n">one word per step</i></p>
-        </div>
-        <div class="lane" data-mode="full">
-          <p class="lane-h"><b>All at once</b><span>full-sequence diffusion</span></p>
-          <div class="lane-t"></div>
-          <p class="lane-tags"><i class="y">parallel</i><i class="n">no order</i><i class="n">length fixed in advance</i></p>
-        </div>
-        <div class="lane ours" data-mode="block">
-          <p class="lane-h"><b>Block by block</b><span>UniFlux</span></p>
-          <div class="lane-t"></div>
-          <p class="lane-tags"><i class="y">parallel</i><i class="y">in order</i><i class="y">stops when done</i></p>
-        </div>
-        <p class="lanes-key"><span><i class="tk m">M</i>masked word</span><span><i class="tk new">new</i>just written</span><span><i class="tk pad">·</i>padding</span></p>
+  <div class="stage">
+    <div class="stage-h"><span class="num">1</span><div><p class="stage-k">Stage I</p><h3>Write in blocks</h3></div></div>
+    <p class="stage-p">UniFlux adds a small vocabulary head to the model's text stream so it can output words. Answers are written <b>block by block</b>: the words inside a block are filled in together, and blocks go left to right. This keeps the speed of filling in parallel and the reading order of writing word by word.</p>
+    <div class="card lanes" id="lanes">
+      <div class="lanes-q"><img src="assets/img/ex/semicircle.webp" alt="Plot of a semicircle of radius 3" width="278" height="205"><p><b>Question</b>What is the area of the semicircle, to 2 decimal places?</p></div>
+      <div class="lane" data-mode="ar">
+        <p class="lane-h"><b>Word by word</b><span>autoregressive</span></p>
+        <div class="lane-t"></div>
+        <p class="lane-tags"><i class="y">in order</i><i class="n">one word per step</i></p>
       </div>
+      <div class="lane" data-mode="full">
+        <p class="lane-h"><b>All at once</b><span>full-sequence diffusion</span></p>
+        <div class="lane-t"></div>
+        <p class="lane-tags"><i class="y">parallel</i><i class="n">no order</i><i class="n">length fixed in advance</i></p>
+      </div>
+      <div class="lane ours" data-mode="block">
+        <p class="lane-h"><b>Block by block</b><span>UniFlux</span></p>
+        <div class="lane-t"></div>
+        <p class="lane-tags"><i class="y">parallel</i><i class="y">in order</i><i class="y">stops when done</i></p>
+      </div>
+      <p class="lanes-key"><span><i class="tk m">M</i>masked word</span><span><i class="tk new">new</i>just written</span><span><i class="tk pad">·</i>padding</span></p>
     </div>
+  </div>
 
-    <div class="stage">
-      <p class="stage-tag">Stage II · X-GRPO</p>
-      <h3>Check its words by drawing them</h3>
-      <p class="stage-p">If an answer really captures the image, the model should be able to redraw the image from it. X-GRPO turns this round trip into a reward. An answer is reinforced only when <b>both</b> the answer and its redrawn image beat their group's average.</p>
-      <div class="cycle" id="cycle">
-        <svg class="cy-ring" id="cy-ring" aria-hidden="true"><path id="cy-path" d=""/><circle id="cy-dot" r="6"/></svg>
-        <div class="cy-node cy-in">
-          <span class="cy-k">Input</span>
-          <img src="assets/img/ex/jars-source.webp" alt="Two jars of gas particles, Sample A and Sample B" width="283" height="209">
-          <p>Which sample’s particles have greater average kinetic energy?</p>
-        </div>
-        <div class="cy-node cy-1" data-step="0">
-          <span class="cy-k"><b>1</b> Write an answer</span>
-          <p class="q">“The average kinetic energy of a particle is given by KE = ½mv², which means it rises when…”</p>
-        </div>
-        <div class="cy-node cy-2" data-step="1">
-          <span class="cy-k"><b>2</b> Turn it into a drawing prompt</span>
-          <p class="q">“Create a clean, flat-style scientific diagram on a white background showing two identical sealed glass jars…”</p>
-        </div>
-        <div class="cy-node cy-3" data-step="2">
-          <span class="cy-k"><b>3</b> Redraw the image</span>
-          <div class="cy-imgs">
-            <img src="assets/img/ex/jar-r1-1.webp" alt="" width="112" height="112"><img src="assets/img/ex/jar-r1-2.webp" alt="" width="112" height="112"><img src="assets/img/ex/jar-r1-3.webp" alt="" width="112" height="112"><img src="assets/img/ex/jar-r1-4.webp" alt="" width="112" height="112">
-          </div>
-        </div>
-        <div class="cy-node cy-4" data-step="3">
-          <span class="cy-k"><b>4</b> Check both</span>
-          <div class="gate" aria-label="Credit is given only when the answer and the redrawn image are both above the group average">
-            <span class="gh"></span><span class="gh">image ↑</span><span class="gh">image ↓</span>
-            <span class="gh r">answer ↑</span><span class="gc yes">credit</span><span class="gc">0</span>
-            <span class="gh r">answer ↓</span><span class="gc">0</span><span class="gc">0</span>
-          </div>
+  <div class="stage">
+    <div class="stage-h"><span class="num">2</span><div><p class="stage-k">Stage II · X-GRPO</p><h3>Check its words by drawing them</h3></div></div>
+    <p class="stage-p">If an answer really captures the image, the model should be able to redraw the image from it. X-GRPO turns this round trip into a reward. An answer is reinforced only when <b>both</b> the answer and its redrawn image beat their group's average.</p>
+    <div class="card cycle" id="cycle">
+      <svg class="cy-ring" id="cy-ring" aria-hidden="true"><path id="cy-path" d=""/><circle id="cy-dot" r="8"/></svg>
+      <div class="cy-node cy-in">
+        <span class="cy-k">Input</span>
+        <img src="assets/img/ex/jars-source.webp" alt="Two jars of gas particles, Sample A and Sample B" width="283" height="209">
+        <p>Which sample’s particles have greater average kinetic energy?</p>
+      </div>
+      <div class="cy-node cy-1" data-step="0">
+        <span class="cy-k"><b>1</b> Write an answer</span>
+        <p class="q">“The average kinetic energy of a particle is given by KE = ½mv², which means it rises when…”</p>
+      </div>
+      <div class="cy-node cy-2" data-step="1">
+        <span class="cy-k"><b>2</b> Turn it into a drawing prompt</span>
+        <p class="q">“Create a clean, flat-style scientific diagram on a white background showing two identical sealed glass jars…”</p>
+      </div>
+      <div class="cy-node cy-3" data-step="2">
+        <span class="cy-k"><b>3</b> Redraw the image</span>
+        <div class="cy-imgs">
+          <img src="assets/img/ex/jar-r1-1.webp" alt="" width="112" height="112"><img src="assets/img/ex/jar-r1-2.webp" alt="" width="112" height="112"><img src="assets/img/ex/jar-r1-3.webp" alt="" width="112" height="112"><img src="assets/img/ex/jar-r1-4.webp" alt="" width="112" height="112">
         </div>
       </div>
-      <p class="cy-foot">Real example from the paper (Figure 1). The model writes several answers per question and redraws several images per answer, then compares each against its group. <button class="linkish" type="button" data-full-src="assets/img/fig-overview.webp" data-cap="UniFlux overview (Figure 3 in the paper).">See the full architecture</button></p>
+      <div class="cy-node cy-4" data-step="3">
+        <span class="cy-k"><b>4</b> Check both</span>
+        <div class="gate" aria-label="Credit is given only when the answer and the redrawn image are both above the group average">
+          <span class="gh"></span><span class="gh">image ↑</span><span class="gh">image ↓</span>
+          <span class="gh r">answer ↑</span><span class="gc yes">credit</span><span class="gc">0</span>
+          <span class="gh r">answer ↓</span><span class="gc">0</span><span class="gc">0</span>
+        </div>
+      </div>
     </div>
+    <p class="foot-note">Real example from the paper (Figure 1). The model writes several answers per question and redraws several images per answer, then compares each against its group. <button class="linkish" type="button" data-full-src="assets/img/fig-overview.webp" data-cap="UniFlux overview (Figure 3 in the paper).">See the full architecture →</button></p>
   </div>
 </section>
 
 <!-- ======================= results ======================= -->
-<section class="sec band" id="results" aria-labelledby="h-results">
-  <div class="sec-label"><i class="mini" aria-hidden="true"></i><span>results</span></div>
-  <div class="sec-body">
-    <h2 id="h-results">What UniFlux can do</h2>
+<section class="sec sec-peach" id="results" aria-labelledby="h-results">
+  <div class="sec-in">
+    <span class="sticker st-blue">results</span>
+    <h2 id="h-results">What UniFlux can <em>do</em></h2>
     <p class="lead">Selected examples from the paper. The quantitative results on eleven benchmarks are in the paper.</p>
 
     <h3 class="r-h">It looks where the question points</h3>
@@ -197,56 +210,55 @@
       <button type="button" role="radio" aria-checked="true" data-i="0">What is the color of camera?</button>
       <button type="button" role="radio" aria-checked="false" data-i="1">Given △ABC, ∠A = 30°, ∠C = 100°, BD = AC. Find ∠BDC.</button>
     </div>
-    <div class="polaroid"><div class="compare" id="compare" style="--pos:50%">
-      <img class="cmp-a" id="cmp-a" src="assets/img/ex/camera-flux.webp" alt="Attention of the pretrained Flux 2-Klein model" width="480" height="320">
-      <div class="cmp-b"><img id="cmp-b" src="assets/img/ex/camera-uniflux.webp" alt="Attention of UniFlux" width="480" height="320"></div>
-      <span class="cmp-lab l">Before: Flux 2-Klein</span>
-      <span class="cmp-lab r">After: UniFlux</span>
-      <span class="cmp-bar" aria-hidden="true"></span>
-      <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" step="2" value="50" aria-label="Divider between Flux 2-Klein (left) and UniFlux (right) attention">
-    </div><p class="pol-cap">drag the line ↔</p></div>
-    <p class="cap">Drag the divider. The pretrained model's attention is spread everywhere; UniFlux looks at the evidence the question asks about.</p>
+    <div class="cmp-wrap">
+      <div class="compare" id="compare" style="--pos:50%">
+        <img class="cmp-a" id="cmp-a" src="assets/img/ex/camera-flux.webp" alt="Attention of the pretrained Flux 2-Klein model" width="480" height="320">
+        <div class="cmp-b"><img id="cmp-b" src="assets/img/ex/camera-uniflux.webp" alt="Attention of UniFlux" width="480" height="320"></div>
+        <span class="cmp-lab l">Before · Flux 2-Klein</span>
+        <span class="cmp-lab r">After · UniFlux</span>
+        <span class="cmp-bar" aria-hidden="true"></span>
+        <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" step="2" value="50" aria-label="Divider between Flux 2-Klein (left) and UniFlux (right) attention">
+      </div>
+      <span class="sticker st-yellow st-drag" aria-hidden="true">drag me ↔</span>
+    </div>
+    <p class="cap">The pretrained model's attention is spread everywhere; UniFlux looks at the evidence the question asks about.</p>
 
     <h3 class="r-h">It reads, reasons and compares</h3>
     <div class="qa">
-      <figure>
+      <figure class="card c-blue">
+        <span class="qa-k">Reads text</span>
         <div class="qa-img"><img src="assets/img/ex/ocr-4.webp" alt="An airliner in flight" loading="lazy" data-full></div>
-        <figcaption><span class="qa-k">Reads text</span><span class="qa-q">What is the word on the plane’s tail?</span><span class="qa-a">SAS<svg class="tick" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 13 L11 20 L27 3"/></svg></span></figcaption>
+        <figcaption><span class="qa-q">What is the word on the plane’s tail?</span><span class="qa-a">SAS</span></figcaption>
       </figure>
-      <figure>
+      <figure class="card c-orange">
+        <span class="qa-k">Reasons</span>
         <div class="qa-img"><img src="assets/img/ex/r-segment.webp" alt="Geometry diagram with two triangles on a line" loading="lazy" data-full></div>
-        <figcaption><span class="qa-k">Reasons</span><span class="qa-q">BC = 5, BF = 7. How long is EC?</span><span class="qa-a">3 cm<svg class="tick" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 13 L11 20 L27 3"/></svg></span></figcaption>
+        <figcaption><span class="qa-q">BC = 5, BF = 7. How long is EC?</span><span class="qa-a">3 cm</span></figcaption>
       </figure>
-      <figure>
+      <figure class="card c-yellow">
+        <span class="qa-k">Compares images</span>
         <div class="qa-img two"><img src="assets/img/ex/x-sealion1.webp" alt="Sea lions swimming" loading="lazy" data-full><img src="assets/img/ex/x-sealion2.webp" alt="A sea lion with a basketball" loading="lazy" data-full></div>
-        <figcaption><span class="qa-k">Compares images</span><span class="qa-q">What is the maximum number of sea lions in the image pair?</span><span class="qa-a">Two<svg class="tick" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 13 L11 20 L27 3"/></svg></span></figcaption>
+        <figcaption><span class="qa-q">What is the maximum number of sea lions in the image pair?</span><span class="qa-a">Two</span></figcaption>
       </figure>
-      <figure>
+      <figure class="card c-ink">
+        <span class="qa-k">Knows when to stop</span>
         <div class="qa-img"><img src="assets/img/ex/r-library.webp" alt="A library survey infographic" loading="lazy" data-full></div>
-        <figcaption><span class="qa-k">Knows when to stop</span><span class="qa-q">How many faculty use library resources from home or work?</span><span class="qa-a">Not in the infographic<svg class="tick" viewBox="0 0 30 24" aria-hidden="true"><path d="M3 13 L11 20 L27 3"/></svg></span></figcaption>
+        <figcaption><span class="qa-q">How many faculty use library resources from home or work?</span><span class="qa-a">Not in the infographic</span></figcaption>
       </figure>
     </div>
 
     <h3 class="r-h">It still draws, and follows the prompt</h3>
-    <p class="cmp-p">A woman wearing <mark>a blue jacket and red shoes</mark> next to a man wearing <mark>a red jacket and blue shoes</mark>, on a city sidewalk.</p>
-    <div class="cmp-row">
-      <figure><img src="assets/img/gen/c7-1-klein.webp" alt="Flux 2-Klein output" loading="lazy" data-full><figcaption>Flux 2-Klein</figcaption></figure>
-      <figure><img src="assets/img/gen/c7-1-mammoth.webp" alt="MammothModa2 output" loading="lazy" data-full><figcaption>MammothModa2</figcaption></figure>
-      <figure><img src="assets/img/gen/c7-1-bagel.webp" alt="BAGEL output" loading="lazy" data-full><figcaption>BAGEL</figcaption></figure>
-      <figure class="ours"><img src="assets/img/gen/c7-1-uniflux.webp" alt="UniFlux output" loading="lazy" data-full><figcaption>UniFlux</figcaption><svg class="circle" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8 C 80 -2, 180 2, 192 26 C 200 48, 120 58, 60 54 C 14 50, 2 34, 12 18 C 18 10, 40 6, 70 6"/></svg></figure>
-    </div>
-    <p class="cmp-p">A white coffee cup with <mark>the exact text “ICLR”</mark> in bold black letters. No other text.</p>
+    <p class="cmp-p">“A white coffee cup with <mark>the exact text ICLR</mark> in bold black letters. No other text.”</p>
     <div class="cmp-row">
       <figure><img src="assets/img/gen/c7-2-klein.webp" alt="Flux 2-Klein output" loading="lazy" data-full><figcaption>Flux 2-Klein</figcaption></figure>
       <figure><img src="assets/img/gen/c7-2-mammoth.webp" alt="MammothModa2 output" loading="lazy" data-full><figcaption>MammothModa2</figcaption></figure>
       <figure><img src="assets/img/gen/c7-2-bagel.webp" alt="BAGEL output" loading="lazy" data-full><figcaption>BAGEL</figcaption></figure>
-      <figure class="ours"><img src="assets/img/gen/c7-2-uniflux.webp" alt="UniFlux output" loading="lazy" data-full><figcaption>UniFlux</figcaption><svg class="circle" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8 C 80 -2, 180 2, 192 26 C 200 48, 120 58, 60 54 C 14 50, 2 34, 12 18 C 18 10, 40 6, 70 6"/></svg></figure>
+      <figure class="ours"><img src="assets/img/gen/c7-2-uniflux.webp" alt="UniFlux output" loading="lazy" data-full><figcaption>UniFlux</figcaption><span class="sticker st-orange st-ours" aria-hidden="true">ours ✓</span></figure>
     </div>
-    <div class="gallery prints">
+    <div class="gallery">
       <img style="--ar:1" src="assets/img/gen/g01.webp" alt="A close-up portrait of an elderly man with expressive wrinkles and kind eyes, soft natural lighting" loading="lazy" data-full>
       <img style="--ar:1.778" src="assets/img/gen/g07.webp" alt="A breathtaking mountain valley with a winding river, morning mist, pine forests, golden sunlight" loading="lazy" data-full>
       <img style="--ar:0.667" src="assets/img/gen/g08.webp" alt="A vibrant peacock with fully spread feathers in a lush garden" loading="lazy" data-full>
-      <img style="--ar:1" src="assets/img/gen/g05.webp" alt="A cozy coffee shop storefront with a chalkboard sign that clearly reads ‘WELCOME TO SUNBEAN CAFE’" loading="lazy" data-full>
       <img style="--ar:0.5625" src="assets/img/gen/g11.webp" alt="A glowing enchanted forest with floating lights, giant mushrooms, and a magical pathway" loading="lazy" data-full>
       <img style="--ar:1.778" src="assets/img/gen/g13.webp" alt="A sea turtle swimming gracefully over a colorful coral reef, sun rays filtering through clear blue water" loading="lazy" data-full>
       <img style="--ar:0.75" src="assets/img/gen/g12.webp" alt="A railway platform with a bold vintage sign that clearly reads ‘NEXT STOP: DREAM CITY’" loading="lazy" data-full>
@@ -260,11 +272,10 @@
 
 <!-- ======================= citation ======================= -->
 <section class="sec" id="citation" aria-labelledby="h-cite">
-  <div class="sec-label"><i class="mini" aria-hidden="true"></i><span>citation</span></div>
-  <div class="sec-body">
-    <h2 id="h-cite">BibTeX</h2>
-    <div class="bib">
-      <button class="copy" id="copy" type="button">Copy</button>
+  <span class="sticker st-ink">citation</span>
+  <h2 id="h-cite">Cite this work</h2>
+  <div class="bib">
+    <button class="copy" id="copy" type="button">Copy</button>
 <pre id="bib-text">@article{susladkar2026fluxwrite,
   title   = {Flux Learns to Write},
   author  = {Susladkar, Onkar and Prakash, Tushar and Nguyen, Kiet A. and
@@ -274,12 +285,11 @@
   journal = {arXiv preprint},
   year    = {2026}
 }</pre>
-    </div>
   </div>
 </section>
 </main>
 
-<footer class="foot">Flux Learns to Write · UniFlux. All model outputs on this page are taken from the paper.</footer>
+<footer class="foot"><span class="px-row" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Flux Learns to Write · UniFlux. All model outputs on this page are taken from the paper.</footer>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged image">
   <button class="lb-close" id="lb-close" type="button" aria-label="Close">×</button>
