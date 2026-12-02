@@ -51,7 +51,6 @@
       </p>
       <p class="affil"><span><sup>1</sup>University of Illinois Urbana-Champaign</span><span><sup>2</sup>IIT Roorkee</span><span><sup>3</sup>Google</span><span><sup>4</sup>ByteDance Inc.</span></p>
       <nav class="btns" aria-label="Paper links">
-        <a class="btn dark" href="assets/paper/Flux_Learns_to_Write.pdf" target="_blank" rel="noopener">Paper</a>
         <span class="btn soon" title="Coming soon">arXiv <small>soon</small></span>
         <span class="btn soon" title="Coming soon">Code <small>soon</small></span>
         <a class="btn" href="#citation">BibTeX</a>
@@ -61,12 +60,12 @@
     <div class="hero-art" aria-hidden="true">
       <div class="blob"></div>
       <div class="dot-or"></div>
-      <figure class="pc pc-1"><img src="assets/img/ex/teaser-cup.webp" alt="" width="800" height="450"><figcaption>“…the exact text <b>ICLR</b>…” <span>spelled right</span></figcaption></figure>
-      <figure class="pc pc-2"><img src="assets/img/gen/g05.webp" alt="" width="472" height="471"><figcaption>“…a sign that reads <b>WELCOME TO SUNBEAN CAFE</b>”</figcaption></figure>
-      <span class="sticker st-white st-art">drawn by UniFlux</span>
+      <figure class="pc pc-1"><img src="assets/img/ex/teaser-cup.webp" alt="" width="800" height="450"><figcaption><i>Prompt</i>“…the exact text <b>ICLR</b>…” <span>spelled right</span></figcaption></figure>
+      <figure class="pc pc-2"><img src="assets/img/gen/g05.webp" alt="" width="472" height="471"><figcaption><i>Prompt</i>“…a sign that reads <b>WELCOME TO SUNBEAN CAFE</b>”</figcaption></figure>
+      <span class="sticker st-white st-art"><small>UniFlux</small>text-to-image generation</span>
       <i class="px" style="--x:2%;--y:6%;--s:18px;--c:#2340f0"></i>
       <i class="px" style="--x:9%;--y:1%;--s:11px;--c:#ff6a1a"></i>
-      <i class="px" style="--x:93%;--y:93%;--s:22px;--c:#ffd84a"></i>
+      <i class="px" style="--x:95%;--y:97%;--s:22px;--c:#ffd84a"></i>
       <i class="px" style="--x:0%;--y:80%;--s:14px;--c:#ffd84a"></i>
     </div>
   </div>
@@ -109,23 +108,23 @@
 <section class="sec sec-blue" id="problem" aria-labelledby="h-problem">
   <div class="sec-in">
     <span class="sticker st-yellow">the problem</span>
-    <h2 id="h-problem">Image generators already look at images. They just never put it into words.</h2>
-    <p class="lead">Inside a model like FLUX, text and image tokens attend to each other at every step, so it already holds an implicit understanding of images. Three things keep it locked in:</p>
+    <h2 id="h-problem">Image generators already encode visual semantics, but never verbalize them.</h2>
+    <p class="lead">In multimodal diffusion transformers (MM-DiTs) such as FLUX, text and image tokens attend to each other at every denoising step, so the pretrained model already holds implicit, visually grounded semantics. Three limitations keep these semantics from being used for multimodal understanding:</p>
     <ol class="gaps">
       <li class="card">
         <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11h32v21H22l-8 7v-7H8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 21.5h16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg></span>
-        <h3>It never speaks</h3>
-        <p>The text side only steers the picture. It is never decoded into words.</p>
+        <h3>Implicit, unverbalized semantics</h3>
+        <p>The text stream serves only as conditioning for image synthesis; its representations are never trained to predict language tokens.</p>
       </li>
       <li class="card">
         <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8"><rect x="5" y="17" width="8" height="14" rx="2"/><rect x="15" y="17" width="8" height="14" rx="2"/><rect x="25" y="17" width="8" height="14" rx="2"/><rect x="35" y="17" width="8" height="14" rx="2"/></g><rect x="15" y="17" width="8" height="14" rx="2" fill="currentColor"/><rect x="35" y="17" width="8" height="14" rx="2" fill="currentColor"/></svg></span>
-        <h3>All-at-once text is brittle</h3>
-        <p>Diffusion-based unified models fill in the whole answer at once: fixed length, no reading order, weak at long reasoning.</p>
+        <h3>Full-sequence text denoising</h3>
+        <p>Diffusion-based unified models denoise the entire response at once, which fixes the output length and lacks the causal ordering needed for long, coherent reasoning.</p>
       </li>
       <li class="card">
         <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h14M6 21h10M6 28h13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="27" y="11" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M30 26l4-4.5 3 3 2-2 3 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 38c4-4 8-4 10-1m3 1c2 2 6 2 10-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
-        <h3>Words and pictures drift apart</h3>
-        <p>Training rarely checks that what the model says matches what it sees.</p>
+        <h3>Weak cross-modal coupling</h3>
+        <p>Visual fidelity is rarely credited back to the textual response, so answers can be linguistically plausible yet visually ungrounded.</p>
       </li>
     </ol>
   </div>
@@ -134,67 +133,67 @@
 <!-- ======================= approach ======================= -->
 <section class="sec" id="approach" aria-labelledby="h-approach">
   <span class="sticker st-orange">the approach</span>
-  <h2 id="h-approach">Teach it to write in blocks, then check its words by <em>drawing</em> them</h2>
-  <p class="lead">UniFlux starts from a pretrained FLUX.2 model and trains it in two stages, keeping its ability to generate images.</p>
+  <h2 id="h-approach">Block-wise discrete flow matching for reasoning, <em>cross-modal</em> reinforcement learning for alignment</h2>
+  <p class="lead">UniFlux adapts a pretrained FLUX.2 MM-DiT in two stages while preserving its image-generation prior.</p>
 
   <div class="stage">
-    <div class="stage-h"><span class="num">1</span><div><p class="stage-k">Stage I</p><h3>Write in blocks</h3></div></div>
-    <p class="stage-p">UniFlux adds a small vocabulary head to the model's text stream so it can output words. Answers are written <b>block by block</b>: the words inside a block are filled in together, and blocks go left to right. This keeps the speed of filling in parallel and the reading order of writing word by word.</p>
+    <div class="stage-h"><span class="num">1</span><div><p class="stage-k">Stage I</p><h3>Block-wise discrete flow matching</h3></div></div>
+    <p class="stage-p">The text stream is propagated through the full MM-DiT and decoded by a vocabulary projection head, with all layers adapted through LoRA. Responses are generated <b>block by block</b>: tokens within a block are refined in parallel, while blocks are produced causally from left to right. This combines parallel decoding with a stable left-to-right reasoning trajectory and supports variable-length outputs.</p>
     <div class="card lanes" id="lanes">
       <div class="lanes-q"><img src="assets/img/ex/semicircle.webp" alt="Plot of a semicircle of radius 3" width="278" height="205"><p><b>Question</b>What is the area of the semicircle, to 2 decimal places?</p></div>
       <div class="lane" data-mode="ar">
-        <p class="lane-h"><b>Word by word</b><span>autoregressive</span></p>
+        <p class="lane-h"><b>Autoregressive</b><span>token by token</span></p>
         <div class="lane-t"></div>
-        <p class="lane-tags"><i class="y">in order</i><i class="n">one word per step</i></p>
+        <p class="lane-tags"><i class="y">causal order</i><i class="n">one token per step</i></p>
       </div>
       <div class="lane" data-mode="full">
-        <p class="lane-h"><b>All at once</b><span>full-sequence diffusion</span></p>
+        <p class="lane-h"><b>Full-sequence diffusion</b><span>all tokens at once</span></p>
         <div class="lane-t"></div>
-        <p class="lane-tags"><i class="y">parallel</i><i class="n">no order</i><i class="n">length fixed in advance</i></p>
+        <p class="lane-tags"><i class="y">parallel</i><i class="n">no causal order</i><i class="n">fixed length</i></p>
       </div>
       <div class="lane ours" data-mode="block">
-        <p class="lane-h"><b>Block by block</b><span>UniFlux</span></p>
+        <p class="lane-h"><b>Block-wise DFM</b><span>UniFlux</span></p>
         <div class="lane-t"></div>
-        <p class="lane-tags"><i class="y">parallel</i><i class="y">in order</i><i class="y">stops when done</i></p>
+        <p class="lane-tags"><i class="y">parallel within a block</i><i class="y">causal across blocks</i><i class="y">variable length</i></p>
       </div>
-      <p class="lanes-key"><span><i class="tk m">M</i>masked word</span><span><i class="tk new">new</i>just written</span><span><i class="tk pad">·</i>padding</span></p>
+      <p class="lanes-key"><span><i class="tk m">M</i>masked token</span><span><i class="tk new">new</i>newly decoded</span><span><i class="tk pad">·</i>padding</span></p>
     </div>
   </div>
 
   <div class="stage">
-    <div class="stage-h"><span class="num">2</span><div><p class="stage-k">Stage II · X-GRPO</p><h3>Check its words by drawing them</h3></div></div>
-    <p class="stage-p">If an answer really captures the image, the model should be able to redraw the image from it. X-GRPO turns this round trip into a reward. An answer is reinforced only when <b>both</b> the answer and its redrawn image beat their group's average.</p>
+    <div class="stage-h"><span class="num">2</span><div><p class="stage-k">Stage II · X-GRPO</p><h3>Cross-modal reward through image regeneration</h3></div></div>
+    <p class="stage-p">X-GRPO follows a cycle-consistency principle: if a reasoning trace captures the visual content of the input, an instruction derived from it should let the model regenerate a faithful image. Text and image rewards are normalized within their groups, and a positive-gated multiplicative advantage assigns positive credit to a rollout only when <b>both</b> its answer and its regenerated image exceed their group baselines.</p>
     <div class="card cycle" id="cycle">
       <svg class="cy-ring" id="cy-ring" aria-hidden="true"><path id="cy-path" d=""/><circle id="cy-dot" r="8"/></svg>
       <div class="cy-node cy-in">
         <span class="cy-k">Input</span>
-        <img src="assets/img/ex/jars-source.webp" alt="Two jars of gas particles, Sample A and Sample B" width="283" height="209">
+        <img src="assets/img/ex/jars-source.webp" alt="Two jars of gas particles, Sample A and Sample B" width="566" height="418">
         <p>Which sample’s particles have greater average kinetic energy?</p>
       </div>
       <div class="cy-node cy-1" data-step="0">
-        <span class="cy-k"><b>1</b> Write an answer</span>
+        <span class="cy-k"><b>1</b> Sample responses</span>
         <p class="q">“The average kinetic energy of a particle is given by KE = ½mv², which means it rises when…”</p>
       </div>
       <div class="cy-node cy-2" data-step="1">
-        <span class="cy-k"><b>2</b> Turn it into a drawing prompt</span>
+        <span class="cy-k"><b>2</b> Derive a generation instruction</span>
         <p class="q">“Create a clean, flat-style scientific diagram on a white background showing two identical sealed glass jars…”</p>
       </div>
       <div class="cy-node cy-3" data-step="2">
-        <span class="cy-k"><b>3</b> Redraw the image</span>
+        <span class="cy-k"><b>3</b> Regenerate the image</span>
         <div class="cy-imgs">
           <img src="assets/img/ex/jar-r1-1.webp" alt="" width="112" height="112"><img src="assets/img/ex/jar-r1-2.webp" alt="" width="112" height="112"><img src="assets/img/ex/jar-r1-3.webp" alt="" width="112" height="112"><img src="assets/img/ex/jar-r1-4.webp" alt="" width="112" height="112">
         </div>
       </div>
       <div class="cy-node cy-4" data-step="3">
-        <span class="cy-k"><b>4</b> Check both</span>
-        <div class="gate" aria-label="Credit is given only when the answer and the redrawn image are both above the group average">
-          <span class="gh"></span><span class="gh">image ↑</span><span class="gh">image ↓</span>
-          <span class="gh r">answer ↑</span><span class="gc yes">credit</span><span class="gc">0</span>
-          <span class="gh r">answer ↓</span><span class="gc">0</span><span class="gc">0</span>
+        <span class="cy-k"><b>4</b> Gated cross-modal advantage</span>
+        <div class="gate" aria-label="Positive credit only when both the text advantage and the image advantage are positive">
+          <span class="gh"></span><span class="gh">Â<sub>I</sub> &gt; 0</span><span class="gh">Â<sub>I</sub> ≤ 0</span>
+          <span class="gh r">Â<sub>T</sub> &gt; 0</span><span class="gc yes">credit</span><span class="gc">0</span>
+          <span class="gh r">Â<sub>T</sub> ≤ 0</span><span class="gc">0</span><span class="gc">0</span>
         </div>
       </div>
     </div>
-    <p class="foot-note">Real example from the paper (Figure 1). The model writes several answers per question and redraws several images per answer, then compares each against its group. <button class="linkish" type="button" data-full-src="assets/img/fig-overview.webp" data-cap="UniFlux overview (Figure 3 in the paper).">See the full architecture →</button></p>
+    <p class="foot-note"><button class="linkish" type="button" data-full-src="assets/img/fig-overview.webp" data-cap="UniFlux overview. Stage I adapts the MM-DiT text stream with LoRA and block-wise discrete flow matching; Stage II (X-GRPO) couples text and image rewards through a shared cross-modal advantage.">See the full architecture →</button></p>
   </div>
 </section>
 
@@ -203,7 +202,7 @@
   <div class="sec-in">
     <span class="sticker st-blue">results</span>
     <h2 id="h-results">What UniFlux can <em>do</em></h2>
-    <p class="lead">Selected examples from the paper. The quantitative results on eleven benchmarks are in the paper.</p>
+    <p class="lead">Qualitative results on query-conditioned visual grounding, multimodal understanding and reasoning, and text-to-image generation.</p>
 
     <h3 class="r-h">It looks where the question points</h3>
     <div class="ask" role="radiogroup" aria-label="Choose a question" id="ask">
@@ -227,17 +226,17 @@
     <div class="qa">
       <figure class="card c-blue">
         <span class="qa-k">Reads text</span>
-        <div class="qa-img"><img src="assets/img/ex/ocr-4.webp" alt="An airliner in flight" loading="lazy" data-full></div>
+        <div class="qa-img"><img src="assets/img/ex/ocr-4.webp" alt="An airliner in flight" loading="lazy"></div>
         <figcaption><span class="qa-q">What is the word on the plane’s tail?</span><span class="qa-a">SAS</span></figcaption>
       </figure>
       <figure class="card c-orange">
         <span class="qa-k">Reasons</span>
-        <div class="qa-img"><img src="assets/img/ex/r-segment.webp" alt="Geometry diagram with two triangles on a line" loading="lazy" data-full></div>
+        <div class="qa-img"><img src="assets/img/ex/r-segment.webp" alt="Geometry diagram with two triangles on a line" loading="lazy"></div>
         <figcaption><span class="qa-q">BC = 5, BF = 7. How long is EC?</span><span class="qa-a">3 cm</span></figcaption>
       </figure>
       <figure class="card c-yellow">
         <span class="qa-k">Compares images</span>
-        <div class="qa-img two"><img src="assets/img/ex/x-sealion1.webp" alt="Sea lions swimming" loading="lazy" data-full><img src="assets/img/ex/x-sealion2.webp" alt="A sea lion with a basketball" loading="lazy" data-full></div>
+        <div class="qa-img two"><img src="assets/img/ex/x-sealion1.webp" alt="Sea lions swimming" loading="lazy"><img src="assets/img/ex/x-sealion2.webp" alt="A sea lion with a basketball" loading="lazy"></div>
         <figcaption><span class="qa-q">What is the maximum number of sea lions in the image pair?</span><span class="qa-a">Two</span></figcaption>
       </figure>
       <figure class="card c-ink">
@@ -250,10 +249,10 @@
     <h3 class="r-h">It still draws, and follows the prompt</h3>
     <p class="cmp-p">“A white coffee cup with <mark>the exact text ICLR</mark> in bold black letters. No other text.”</p>
     <div class="cmp-row">
-      <figure><img src="assets/img/gen/c7-2-klein.webp" alt="Flux 2-Klein output" loading="lazy" data-full><figcaption>Flux 2-Klein</figcaption></figure>
-      <figure><img src="assets/img/gen/c7-2-mammoth.webp" alt="MammothModa2 output" loading="lazy" data-full><figcaption>MammothModa2</figcaption></figure>
-      <figure><img src="assets/img/gen/c7-2-bagel.webp" alt="BAGEL output" loading="lazy" data-full><figcaption>BAGEL</figcaption></figure>
-      <figure class="ours"><img src="assets/img/gen/c7-2-uniflux.webp" alt="UniFlux output" loading="lazy" data-full><figcaption>UniFlux</figcaption><span class="sticker st-orange st-ours" aria-hidden="true">ours ✓</span></figure>
+      <figure><img src="assets/img/gen/c7-2-klein.webp" alt="Flux 2-Klein output" loading="lazy"><figcaption>Flux 2-Klein</figcaption></figure>
+      <figure><img src="assets/img/gen/c7-2-mammoth.webp" alt="MammothModa2 output" loading="lazy"><figcaption>MammothModa2</figcaption></figure>
+      <figure><img src="assets/img/gen/c7-2-bagel.webp" alt="BAGEL output" loading="lazy"><figcaption>BAGEL</figcaption></figure>
+      <figure class="ours"><img src="assets/img/gen/c7-2-uniflux.webp" alt="UniFlux output" loading="lazy"><figcaption>UniFlux</figcaption><span class="sticker st-orange st-ours" aria-hidden="true">ours ✓</span></figure>
     </div>
     <div class="gallery">
       <img style="--ar:1" src="assets/img/gen/g01.webp" alt="A close-up portrait of an elderly man with expressive wrinkles and kind eyes, soft natural lighting" loading="lazy" data-full>
@@ -289,7 +288,7 @@
 </section>
 </main>
 
-<footer class="foot"><span class="px-row" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Flux Learns to Write · UniFlux. All model outputs on this page are taken from the paper.</footer>
+<footer class="foot"><span class="px-row" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Flux Learns to Write · UniFlux unifies multimodal understanding and generation in a single pretrained MM-DiT through block-wise discrete flow matching and the cross-modal X-GRPO objective.</footer>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged image">
   <button class="lb-close" id="lb-close" type="button" aria-label="Close">×</button>

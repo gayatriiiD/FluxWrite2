@@ -15,7 +15,6 @@ All paths are relative, so the page also works from a sub-folder.
 
 - **arXiv and Code buttons.** In `index.html`, find each `<span class="soon">` and replace it with a link. For example: `<a href="https://arxiv.org/abs/XXXX">arXiv</a>`.
 - **BibTeX.** Update the entry in `<pre id="bib-text">` once the arXiv ID or venue is known.
-- **Paper PDF.** The file is `assets/paper/Flux_Learns_to_Write.pdf`. Replace it, or point the "Paper" link to arXiv.
 - **Gallery images.** The images under "It still draws" come from Fig. 19. Their supplementary PDF has the metadata title "Qwen-Image-2512 …", so confirm they are UniFlux outputs.
 
 ## Look
@@ -34,7 +33,7 @@ Colours and fonts are set as variables at the top of `assets/css/style.css`.
 
 The page is laid out in five labelled sections. Each section opens with a sticker label and a large heading.
 
-1. **Title page.** Title, authors, logos and links. The abstract is behind a "Read the abstract" toggle.
+1. **Title page.** Title, authors, logos, links (arXiv, Code, BibTeX) and two text-to-image samples. The abstract is behind a "Read the abstract" toggle.
 2. **Overview.** One model, both directions. UniFlux answers a question about an image (typed out block by block), and generates an image from a prompt.
 3. **The problem.** Three short reasons why image generators don't already "write".
 4. **The approach.**
@@ -64,5 +63,4 @@ assets/css/style.css      layout and colors (variables at the top)
 assets/css/fonts.css      Bricolage Grotesque, Plus Jakarta Sans (SIL OFL), inlined
 assets/js/main.js         teaser typing, attention slider, image viewer, BibTeX copy
 assets/img/               logos/, ex/ (examples), gen/ (generations), fig-overview.webp, og-image.png
-assets/paper/             paper PDF
 ```
