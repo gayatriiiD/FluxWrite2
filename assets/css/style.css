@@ -200,18 +200,18 @@ h3 { margin: 0 0 8px; font: 800 26px/1.15 var(--display); letter-spacing: -.02em
 .cy-node { position: relative; z-index: 1; padding: 16px 18px; background: #fff; border: 2.5px solid #eadfcd; border-radius: 22px; transition: border-color .35s, box-shadow .35s, transform .35s, opacity .35s; }
 .js .cycle .cy-node[data-step] { opacity: .6; }
 .js .cycle .cy-node.on { opacity: 1; border-color: var(--ink); box-shadow: 0 6px 0 var(--ink); transform: translateY(-3px) rotate(-1deg); }
-.cy-in { grid-area: i; text-align: center; background: var(--blue); color: #edf3ff; border-color: var(--blue-2); }
+.cy-in { grid-area: i; text-align: center; background: #4b67de; color: #fff; border-color: #3c56bf; }
 .cy-1 { grid-area: w; } .cy-2 { grid-area: p; } .cy-3 { grid-area: d; } .cy-4 { grid-area: c; }
 .cy-k { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font: 800 16px var(--display); letter-spacing: -.01em; }
 .cy-k b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; }
 .cy-node.on .cy-k b { background: var(--orange); }
-.cy-in .cy-k { justify-content: center; margin-bottom: 10px; color: #d6e4ff; }
+.cy-in .cy-k { justify-content: center; margin-bottom: 10px; color: #f4f7ff; }
 .gas-samples { max-width: 260px; margin: 0 auto 14px; }
 .gas-samples svg { display: block; width: 100%; height: auto; }
 .gas-samples figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 4px; }
 .gas-samples strong { display: block; margin-bottom: 3px; font: 800 15px/1.2 var(--display); }
-.gas-samples span { display: block; color: #dfebff; font-size: 12px; line-height: 1.45; }
-.cy-in p { margin: 0; padding-top: 12px; border-top: 1px solid #6b81f6; font-size: 15px; line-height: 1.4; font-weight: 700; text-wrap: balance; }
+.gas-samples span { display: block; color: #f4f7ff; font-size: 12px; line-height: 1.45; }
+.cy-in p { margin: 0; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 35%); font-size: 15px; line-height: 1.4; font-weight: 700; text-wrap: balance; }
 .cy-node .q { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); font-style: italic; }
 .cy-imgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .cy-imgs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; border: 2px solid #eee4d4; background: #fff; }
